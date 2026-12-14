@@ -597,13 +597,14 @@ body.egg .idcard .portrait{outline:1px solid color-mix(in srgb,var(--hot) 55%,tr
  body.egg section.egg-only .head::after{right:16px}}
 @media (max-width:480px){body.egg .magi .mg{font-size:8px;letter-spacing:.08em}}
 
-/* static background art: reticle (right), AT-field hex patch (left), vertical outlined title */
-body.egg{--ret:url(assets/bg/reticle.svg);--atf:url(assets/bg/atfield.svg)}
-body.egg::after{content:'';position:fixed;z-index:-1;pointer-events:none;right:-170px;top:90px;width:min(640px,80vw);aspect-ratio:1;background:var(--accent);opacity:.1;-webkit-mask:var(--ret) center/contain no-repeat;mask:var(--ret) center/contain no-repeat}
-:root[data-theme=dark] body.egg::after{opacity:.16}
-body.egg main::after{content:'';position:fixed;z-index:-1;pointer-events:none;left:-60px;bottom:-40px;width:360px;aspect-ratio:1;background:var(--hot);opacity:.14;-webkit-mask:var(--atf) center/contain no-repeat;mask:var(--atf) center/contain no-repeat}
-body.egg main::before{content:'PATTERN BLUE';position:fixed;z-index:-1;pointer-events:none;left:max(8px,calc((100vw - 1060px)/2 - 120px));top:80px;bottom:0;overflow:hidden;writing-mode:vertical-rl;font:900 118px/1 var(--serif);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 22%,transparent)}
-body.egg::before{-webkit-mask:radial-gradient(ellipse 60% 55% at 100% 0,#000,transparent),radial-gradient(ellipse 50% 50% at 0 100%,#000,transparent);mask:radial-gradient(ellipse 60% 55% at 100% 0,#000,transparent),radial-gradient(ellipse 50% 50% at 0 100%,#000,transparent);opacity:calc(var(--gop) * 1.6)}
-@media (max-width:1100px){body.egg main::before{display:none}}
+/* background: Ghost in the Shell "Ending Blue" megacity, fixed behind glass panels */
+body.egg{--city:url(assets/bg/gits-light.svg);--cityop:.8}
+:root[data-theme=dark] body.egg{--city:url(assets/bg/gits-dark.svg);--cityop:1}
+body.egg::before{background:var(--city) 50% 100%/cover no-repeat!important;opacity:var(--cityop)!important;-webkit-mask:none!important;mask:none!important;animation:none!important}
+body.egg::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 55%,transparent),transparent 45%)}
+body.egg .intro,body.egg section.egg-only{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+body.egg section.egg-only{background:linear-gradient(315deg,transparent 0 15px,var(--hot) 15px 18px,transparent 18px),color-mix(in srgb,var(--paper) 82%,transparent)}
+body.egg .intro{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--paper)) 0,color-mix(in srgb,var(--paper) 84%,transparent) 60%)}
+body.egg footer{position:relative;background:color-mix(in srgb,var(--paper) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 body.noanim *{transition:none!important;animation:none!important}
