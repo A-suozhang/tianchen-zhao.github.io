@@ -1,0 +1,46 @@
+{
+  "StreamingVLA": {
+    "title": "Streaming Vision-Language-Action Model with Action Flow Matching and Adaptive Early Observation",
+    "authors": "Yiran Shi*, Dongqi Guo*, Tianchen Zhao*, Feng Gao, Liangzhi Shi, Chao Yu, ZhiJian Mo, Qihua Xiao, XiaoShuai Peng, Qingmin Liao, Yu Wang"
+  },
+  "db-SP": {
+    "title": "Accelerating Sparse Attention for Visual Generative Models with Dual-Balanced Sequence Parallelism",
+    "authors": "Siqi Chen, Ke Hong, Tianchen Zhao, Ruiqi Xie, Zhenhua Zhu, Xudong Zhang, Yu Wang"
+  },
+  "PAROAttention": {
+    "title": "Pattern-Aware ReOrdering for Efficient Sparse and Quantized Attention in Visual Generation Models",
+    "authors": "Tianchen Zhao, Ke Hong, Xinhao Yang, Xuefeng Xiao, Huixia Li, Feng Ling, Ruiqi Xie, Siqi Chen, Hongyu Zhu, Yichong Zhang, Yu Wang"
+  },
+  "PARO": {
+    "title": "Hardware-Software Co-design with Pattern-aware Reorder-based Attention Quantization in Video Generation Models",
+    "authors": "Xinhao Yang*, Tianchen Zhao*, Hongyi Wang, Wenheng Ma, Shulin Zeng, Zhenhua Zhu, Xuefei Ning, Huazhong Yang, Yu Wang"
+  },
+  "ViDiT-Q": {
+    "title": "Efficient and Accurate Quantization of Diffusion Transformers for Image and Video Generation",
+    "authors": "Tianchen Zhao, Tongcheng Fang, Enshu Liu, Wan Rui, Widyadewi Soedarmadji, Shiyao Li, Zinan Lin, Guohao Dai, Shengen Yan, Huazhong Yang, Xuefei Ning, Yu Wang"
+  },
+  "MixDQ": {
+    "title": "Memory-Efficient Few-Step Text-to-Image Diffusion Models with Metric-Decoupled Mixed Precision Quantization",
+    "authors": "Tianchen Zhao*, Xuefei Ning*+, Tongcheng Fang*, Enshu Liu, Guyue Huang, Zinan Lin, Shengen Yan, Guohao Dai, Yu Wang+"
+  },
+  "FlashEval": {
+    "title": "Towards Fast and Accurate Evaluation of Text-to-image Diffusion Generative Models",
+    "authors": "Lin Zhao*, Tianchen Zhao*, Zinan Lin, Xuefei Ning+, Guohao Dai, Huazhong Yang, Yu Wang+"
+  },
+  "DyPIM": {
+    "title": "Dynamic-inference-enabled Processing-In-Memory Accelerator",
+    "authors": "Tongxin Xie, Tianchen Zhao, Zhenhua Zhu+, Xuefei Ning, Bing Li, Guohao Dai, Huazhong Yang, Yu Wang+"
+  },
+  "Ada3D": {
+    "title": "Exploiting the Spatial Redundancy with Adaptive Inference for Efficient 3D Object Detection",
+    "authors": "Tianchen Zhao, Xuefei Ning, Ke Hong, Zhongyuan Qiu, Pu Lu, Linfeng Zhang, Yali Zhao, Lipu Zhou, Guohao Dai, Huazhong Yang, Yu Wang"
+  },
+  "CodedVTR": {
+    "title": "Codebook-based Sparse Voxel Transformer with Geometric Guidance",
+    "authors": "Tianchen Zhao, Niansong Zhang, Xuefei Ning, He Wang, Li Yi, Yu Wang"
+  },
+  "DSA": {
+    "title": "More Efficient Budgeted Pruning via Differentiable Sparsity Allocation",
+    "authors": "Xuefei Ning*, Tianchen Zhao*, Wenshuo Li, Peng Lei, Yu Wang, Huazhong Yang"
+  }
+}
