@@ -51,6 +51,10 @@ jobs:
         run: |
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Overlay redesigned homepage
+        # The redesigned static site (redesign/preview) replaces the Hugo home page;
+        # old Hugo sub-pages stay reachable so existing links keep working.
+        run: cp -R redesign/preview/. public/
       - name: Check directory content
         run: ls -R ./public  
       - name: Upload artifact
