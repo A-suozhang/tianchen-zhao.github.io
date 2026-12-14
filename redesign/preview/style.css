@@ -341,7 +341,8 @@ dialog button:hover{background:#ffffff14;color:#fff}
 
 /* talks: "@ org" with logo */
 .rows i.at{font:400 .9em var(--mono);color:var(--faint);margin:0 7px 0 9px;font-style:normal}
-.rows img.org{display:inline-block;width:16px;height:16px;object-fit:contain;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.rows .org{display:inline-block;width:16px;height:16px;object-fit:contain;vertical-align:-2px;margin:0 5px 0 5px;border-radius:3px}
+.rows svg.org{color:var(--ink)}
 :root[data-theme=dark] .rows img.org{background:#fff;padding:1px}
 
 /* link row icons */
