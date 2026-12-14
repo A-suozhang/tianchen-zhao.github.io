@@ -71,19 +71,28 @@ dialog.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight
 }
 
 // easter egg mode (#beyond): flip the card, swap the page, keep a way back
+// the card must sit exactly where it sits on the home page, in both axes, at every width:
+// measure its home position (toggle the class within one frame, nothing paints), then offset
+const card=$('.idcard')
+function pin(){
+ if(!card)return; const b=document.body
+ card.style.left=card.style.top=''
+ if(!b.classList.contains('egg'))return
+ b.classList.remove('egg');const h=card.getBoundingClientRect()
+ b.classList.add('egg');const e=card.getBoundingClientRect()
+ card.style.left=(h.left-e.left)+'px';card.style.top=(h.top-e.top)+'px'
+}
+addEventListener('resize',pin)
+new MutationObserver(pin).observe(root,{attributes:true,attributeFilter:['data-lang','data-theme','data-style']})
+document.fonts&&document.fonts.ready.then(pin)
 function setEgg(on,{push=true,instant=false}={}){
  const b=document.body; if(b.classList.contains('egg')===on)return
- const main=$('main'), card=$('.idcard')
+ const main=$('main')
  if(instant)b.classList.add('noanim')
  card&&card.classList.toggle('flipped',on)
  if(push)history.pushState(null,'',on?'#beyond':location.pathname+location.search)
  const swap=()=>{
-  // keep the card exactly where it was: measure, swap, then offset by the difference
-  const wide=matchMedia('(min-width:721px)').matches
-  if(card){card.style.top=''}
-  const before=card&&wide?card.getBoundingClientRect().top+scrollY:0
-  b.classList.toggle('egg',on)
-  if(card&&wide&&on){const after=card.getBoundingClientRect().top+scrollY;card.style.top=(before-after)+'px'}
+  b.classList.toggle('egg',on);pin()
   main.classList.remove('swap');void main.offsetWidth;if(!instant)main.classList.add('swap')
   const intro=$('.intro');if(intro&&scrollY>intro.offsetTop)scrollTo({top:0,behavior:instant?'auto':'smooth'})
   document.title=on?'A-suozhang · Beyond research':(root.dataset.lang==='zh'?'赵天辰 · Tianchen Zhao':'Tianchen Zhao · 赵天辰')
@@ -99,3 +108,4 @@ for(const el of all('[data-egg]'))el.onclick=()=>setEgg(el.dataset.egg==='on')
 addEventListener('popstate',()=>setEgg(location.hash==='#beyond',{push:false}))
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('egg')&&!(dialog&&dialog.open))setEgg(false)})
 if(location.hash==='#beyond')setEgg(true,{push:false,instant:true})
+
