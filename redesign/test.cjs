@@ -19,10 +19,10 @@ await p.screenshot({path:'full.png',fullPage:true})
 for(const width of [1440,1280,1120,1080,992,860,768,720,699,580,475,430,390,375,360,320]){
  await p.setViewportSize({width,height:844})
  assert.equal(await p.locator('.cluster:visible').count(),3,'clusters '+width);assert.equal(await p.locator('.illus:visible').count(),3)
- assert.equal(await p.locator('.key li:visible').count(),5)
+ assert.equal(await p.locator('.key li:visible').count(),6)
  for(const open of [true,false]){
   await p.click('#pubs .toggle')
-  assert.equal(await p.locator('.pubs article:visible').count(),open?13:0,'pubs '+width)
+  assert.equal(await p.locator('.pubs article:visible').count(),open?14:0,'pubs '+width)
   assert.equal(await p.locator('.pubs .cite:visible').count(),open?11:0)
   const [sw,iw]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth])
   assert(sw<=iw,'overflow at '+width)
@@ -34,7 +34,7 @@ await p.evaluate(()=>document.querySelector('#news').scrollIntoView());await p.w
 assert(await p.isVisible('.bar .mark'));await p.waitForTimeout(100);assert.equal(await p.textContent('.prompt .cwd'),'~/news');assert.equal(await p.getAttribute('a[data-sec=news]','aria-current'),'true')
 // news + photos expanders
 assert.equal(await p.locator('#news li:visible').count(),5)
-await p.click('#news .toggle');assert.equal(await p.locator('#news li:visible').count(),14);await p.click('#news .toggle')
+await p.click('#news .toggle');assert.equal(await p.locator('#news li:visible').count(),16);await p.click('#news .toggle')
 // language switch: every visible text node is in one language, persists across reload
 const leak=()=>p.evaluate(()=>{const l=document.documentElement.dataset.lang,o=l==='zh'?'.en':'.zh';return [...document.querySelectorAll(o)].filter(e=>e.offsetParent!==null).length})
 assert.equal(await leak(),0)
@@ -42,7 +42,7 @@ await p.click('.lang [data-lang=zh]')
 assert.equal(await p.getAttribute('html','lang'),'zh-CN');assert.equal(await leak(),0)
 assert((await p.innerText('#research h2')).includes('研究'))
 await p.reload();await ready();assert.equal(await p.getAttribute('html','data-lang'),'zh')
-await p.click('#pubs .toggle');assert.equal(await p.locator('.pubs article:visible').count(),13);assert.equal(await leak(),0);await p.click('#pubs .toggle')
+await p.click('#pubs .toggle');assert.equal(await p.locator('.pubs article:visible').count(),14);assert.equal(await leak(),0);await p.click('#pubs .toggle')
 await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:'desktop-zh.png'})
 await p.setViewportSize({width:390,height:844});await p.screenshot({path:'mobile-zh.png'})
 for(const w of [320,360]){await p.setViewportSize({width:w,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'zh overflow '+w)}

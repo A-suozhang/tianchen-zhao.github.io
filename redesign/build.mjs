@@ -1,16 +1,20 @@
 import {readFileSync, writeFileSync} from 'node:fs'
-const engine='https://naive.ai/en/research/#case-naivert', bench='https://ultrafast-bench.github.io/'
+const engine='https://naive.ai/en/research/#case-naivert', bench='https://ultrafast-bench.github.io/', embodied='https://ultrafast-embodied.github.io/'
 const paper=id=>'https://arxiv.org/abs/'+id, project=id=>'https://a-suozhang.xyz/'+id+'.github.io/', code=id=>'https://github.com/'+id
 // [name, year, venue (en|zh), selected, summary en, summary zh, links]
 const works=[
+ ['UltraFast-Embodied','2026','Embodied inference|具身推理引擎',true,
+  'An autonomous low-latency inference engine builder for embodied models (VLA/WAM/RUA): 8-hour standalone agent optimization delivers 2–3× end-to-end speedup on VLA over SOTA open-source baselines and 2×+ on emerging RUA systems.',
+  '面向具身智能（VLA/WAM/RUA）的低延迟推理引擎构建器：Agent 独立运行优化 8 小时，在 VLA 上较当前开源最优方案实现 2–3× 端到端加速，在最新 RUA 系统上实现 2×+ 端到端加速。',
+  {Project:embodied,Code:code('ultrafast-embodied/ultrafast-embodied')}],
  ['Ultrafast-Bench','2026','Benchmark|评测基准',true,
-  'Can coding agents build a 1,000+ token/s inference engine in eight hours? A benchmark that measures this across 13+ models.',
-  '编程智能体能否在 8 小时内自主构建 1,000+ tokens/s 的推理引擎？该基准在 13+ 个模型上评测这一能力。',
+  'An Agent RSI for Infra benchmark evaluating mainstream models on building low-latency DeepSeek-V4.1-Flash inference engines within 8 hours, with a stable Harbor environment and acceleration skills.',
+  '面向 Agent RSI for Infra 的能力评测基准，提供稳定的 Harbor 求解环境与系列加速 Skills，评测主流模型 8 小时内构建 DeepSeek-V4.1-Flash 低延迟推理引擎的速度。',
   {Project:bench+'index.html',Blog:bench+'details.html',Code:code('ultrafast-bench/ultrafast-bench')}],
  ['NaiveRT','2026','Inference engine|推理引擎',true,
-  'A MegaKernel-style low-latency inference engine for Naive-N0.5-Flash, developed with AI agents.',
-  '借助 AI 智能体开发的 MegaKernel 式低延迟推理引擎，服务 Naive-N0.5-Flash。',
-  {Report:engine}],
+  'The earliest open-source Ultrafast low-latency inference engine (Oct 2026): a MegaKernel runtime for single-stream decoding powering Naive-N0.5-Flash in production.',
+  '最早开源的 Ultrafast 低延迟推理引擎（2026.10）：面向极速单流解码设计的 Megakernel 运行时，支撑 Naive-N0.5-Flash 上线服务。',
+  {Report:engine,Code:code('NaiveAI-Labs/NaiveRT')}],
  ['StreamingVLA','2026','arXiv',true,
   'A vision-language-action model that keeps observing while it acts, using action flow matching and adaptive early observation.',
   '基于动作流匹配与自适应提前观测的流式视觉-语言-动作模型，使机器人在执行动作的同时持续接收新观测。',
@@ -59,18 +63,40 @@ const works=[
 const zhLink={Project:'项目主页',Blog:'博客',Code:'代码',Report:'技术报告',Paper:'论文'}
 const photos=[[6,'CVPR 2024'],[4,'ITIV Lab, Karlsruhe'],[9,'Conference talk'],[1,'Guitar practice'],[3,'Ada3D at ICCV 2023'],[10,'Poster session'],[8,'City views'],[7,'CVPR 2024'],[11,'ECCV 2024'],[12,'ECCV 2024'],[2,'ICCV 2023'],[5,'Expo 2023'],[13,'Conference poster session']]
 const papers=JSON.parse(readFileSync('papers.json','utf8'))
+// inline org logos for highlights
+const naiveSvg='<svg class="org" viewBox="-3.6 -2.1 56 56" aria-hidden="true"><path fill="currentColor" d="M6.36125 1.87708C10.193 -0.56371 15.5202 -0.182251 26.1745 0.580751C35.5317 1.25087 40.2103 1.58596 43.4813 4.09612C44.6946 5.02727 45.744 6.15446 46.5861 7.43124C48.8562 10.8732 48.8563 15.5638 48.8563 24.9449V45.106C48.8563 46.3387 48.8562 46.9551 48.4955 47.3819C48.1348 47.8086 47.527 47.9113 46.3115 48.1167L45.7803 48.2063C44.621 48.3529 44.2866 47.6608 44.2763 47.1395V17.3578C44.2763 15.0982 44.2762 13.9684 44.0535 13.0358C43.3406 10.0511 41.0102 7.72073 38.0255 7.00783C37.0929 6.78507 35.9631 6.78513 33.7036 6.78513C31.2321 6.78513 29.9965 6.78513 28.9764 7.02876C25.7119 7.80845 23.1631 10.3573 22.3834 13.6218C22.1397 14.6419 22.1397 15.8775 22.1397 18.3489V50.6888L22.136 50.6765C22.136 51.2117 21.7905 51.9487 20.5492 51.7578C20.5048 51.751 20.4627 51.7455 20.4229 51.741L2.5798 48.9209C1.34996 48.7266 0.735007 48.6294 0.369067 48.2011C0.00312701 47.7727 0.003125 47.1502 0.003125 45.9051V24.9449C0.003125 14.2633 0.00317265 8.92251 2.71144 5.27487C3.71062 3.92913 4.9476 2.77758 6.36125 1.87708Z"/></svg>'
+const orgLogo={
+ naive:naiveSvg,
+ bytedance:'<img class="org" src="assets/org/bytedance.png" width="15" height="15" alt="">',
+ jiqizhixin:'<img class="org" src="assets/org/jiqizhixin.png" width="15" height="15" alt="">'
+}
+const fmtFact=t=>bp(t)
+ .replace(/\{(\w+)\}(\[[^\]]+\]\([^)]+\)|[^\s，、,;)]+)/g,(_,k,label)=>`<span class="org-ref">${orgLogo[k]||''}${label}</span>`)
+ .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>')
+ .replace(/\*\*([^*]+)\*\*/g,'<strong class="hi">$1</strong>')
+ .replace(/`([^`]+)`/g,'<span class="stat">$1</span>')
 // key facts shown in accent under the summary (en|zh)
 const facts={
- 'Ultrafast-Bench':['In 8 hours, agents reach [90% of a month-long expert solution](https://ultrafast-bench.github.io/details.html)|智能体 8 小时达到[人工 1 个月方案 90% 的性能](https://ultrafast-bench.github.io/details.html)'],
- 'NaiveRT':['2,122 tokens/s batch-1 decoding on 8 Blackwell GPUs|8 张 Blackwell GPU 上 batch-1 解码 2,122 tokens/s','Key feature of the [Naive-N0.5-Flash launch](https://naive.ai/en/research/#case-naivert)|[Naive-N0.5-Flash 发布](https://naive.ai/research/#case-naivert)的主要功能之一'],
- 'PAROAttention':['Validated internally at [ByteDance Seed](https://team.doubao.com/zh/topseed)|在[字节跳动 Seed](https://team.doubao.com/zh/topseed) 内部适配验证','Covered by [机器之心](https://mp.weixin.qq.com/s/2ZWAdLD-_XdOz3kL3GRNjw) and [绿洲资本](https://mp.weixin.qq.com/s/Z_hrCTpyHCTSgME5UNQleg)|[机器之心](https://mp.weixin.qq.com/s/2ZWAdLD-_XdOz3kL3GRNjw)、[绿洲资本](https://mp.weixin.qq.com/s/Z_hrCTpyHCTSgME5UNQleg)报道'],
- 'StreamingVLA':['Covered by [机器之心](https://mp.weixin.qq.com/s/iOaGIpFHn9I8TI3Pxg5xfQ)|[机器之心](https://mp.weixin.qq.com/s/iOaGIpFHn9I8TI3Pxg5xfQ)报道']
+ 'NaiveRT':[
+  '`2,122 tokens/s` batch-1 decoding on 8 Blackwell GPUs; **earliest open-source Ultrafast engine** (Oct 2026)|8 张 Blackwell GPU 单流解码突破 `2,000+ tok/s`（峰值 `2,122 tok/s`），2026.10 **最早开源的 Ultrafast 推理引擎**',
+  'Deployed in production at {naive}Naive.AI as a signature feature of [Naive-N0.5-Flash](https://naive.ai/en/research/#case-naivert)|在 {naive}Naive.AI 落地转化并上线服务，成为 [Naive-N0.5-Flash 发布](https://naive.ai/research/#case-naivert)的**核心亮点**'
+ ],
+ 'Ultrafast-Bench':[
+  '`24h` autonomous runs surpass `54-day` expert open-source solutions, producing engines at the **serving level of closed-source neoclouds (Fireworks, Together.ai)**|`24 小时` 全自动优化超越人类专家 `54 天` 开源方案，产物达到 **Fireworks、Together.ai 等北美 Neocloud 闭源服务水平**',
+  'Covered by **SemiAnalysis**; [welcome to contact](mailto:suozhang1998@gmail.com) for joining the leaderboard or relevant discussion|获海外媒体 **SemiAnalysis** 报道，[欢迎联系](mailto:suozhang1998@gmail.com)交流讨论或提交方案加入榜单'
+ ],
+ 'UltraFast-Embodied':[
+  '`8h` standalone agent optimization: `2–3×` end-to-end speedup on **VLA** vs. SOTA open-source baselines|Agent 独立优化 `8 小时`：**VLA** 较当前开源最优方案实现 `2–3×` 端到端加速',
+  '`2×+` end-to-end speedup on emerging **RUA** systems (up to `2.7×` vs. vLLM)|最新 **RUA** 方案系统实现 `2×+` 端到端加速（对比 vLLM 最高 `2.7×`）'
+ ],
+ 'PAROAttention':['Validated internally at {bytedance}[ByteDance Seed](https://team.doubao.com/zh/topseed)|在 {bytedance}[字节跳动 Seed](https://team.doubao.com/zh/topseed) 内部适配验证','Covered by {jiqizhixin}[机器之心](https://mp.weixin.qq.com/s/2ZWAdLD-_XdOz3kL3GRNjw) and [绿洲资本](https://mp.weixin.qq.com/s/Z_hrCTpyHCTSgME5UNQleg)|{jiqizhixin}[机器之心](https://mp.weixin.qq.com/s/2ZWAdLD-_XdOz3kL3GRNjw)、[绿洲资本](https://mp.weixin.qq.com/s/Z_hrCTpyHCTSgME5UNQleg)报道'],
+ 'StreamingVLA':['Covered by {jiqizhixin}[机器之心](https://mp.weixin.qq.com/s/iOaGIpFHn9I8TI3Pxg5xfQ)|{jiqizhixin}[机器之心](https://mp.weixin.qq.com/s/iOaGIpFHn9I8TI3Pxg5xfQ)报道']
 }
 // research clusters: [id, title en|zh, years, description en|zh, key works, other works]
 const clusters=[
- ['infer','Low-latency LLM inference|大模型极低延迟推理','2026–',
-  'Decoding one token at a time, a GPU mostly waits on kernel launches and memory. We fuse a whole model into one persistent MegaKernel, and ask whether coding agents can build such engines themselves.|逐 token 解码时，GPU 大部分时间在等 kernel 启动和访存。我们把整个模型融合进一个常驻 MegaKernel，并探索编程智能体能否自己造出这样的引擎。',
-  ['NaiveRT','Ultrafast-Bench'],[]],
+ ['infer','RSI for Infra & Ultrafast Inference|RSI for Infra 与 Ultrafast 低延迟推理','2026–',
+  'Single-stream decoding leaves GPUs waiting on launches and memory. Our Ultrafast series fuses models into persistent MegaKernels and uses coding agents (RSI for Infra) for LLM and embodied inference.|极速单流解码时，GPU 大部分时间耗在 kernel 启动与访存。我们的 Ultrafast 系列通过常驻 Megakernel 与 Agent RSI for Infra 自主优化，构建面向大模型与具身智能的超低延迟推理引擎。',
+  ['NaiveRT','Ultrafast-Bench','UltraFast-Embodied'],[]],
  ['visualgen','EfficientML Co-design for VisualGen|面向视觉生成的高效算法–系统协同设计','2023–',
   'Video generation spends most of its time in attention over long token sequences. Reordering tokens makes attention both sparse and low-bit; we carry it from the algorithm to kernels, multi-GPU parallelism and hardware, and on to streaming robot policies.|视频生成的大部分时间花在长序列注意力上。令牌重排让注意力既稀疏又低比特；我们把它从算法一路做到算子、多卡并行与硬件，并延伸到流式机器人策略。',
   ['PAROAttention','ViDiT-Q','StreamingVLA'],['MixDQ','PARO','db-SP','FlashEval']],
@@ -82,14 +108,14 @@ const bi=(en,zh)=>en===zh?en:`<span class="en">${en}</span><span class="zh">${zh
 const bp=t=>{const [e,z=e]=t.split('|');return bi(e,z)}
 const slug=n=>'w-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-')
 // per-work icon: the project's own favicon/logo (assets/works/<slug>.png); PARO shares PAROAttention's; no page -> monogram
-const iconFile={'Ultrafast-Bench':'ultrafast-bench.png','NaiveRT':'naivert.png','StreamingVLA':'streamingvla.svg','PAROAttention':'paro.png','PARO':'paro.png','ViDiT-Q':'vidit-q.png','MixDQ':'mixdq.png','FlashEval':'flasheval.png','Ada3D':'ada3d.svg','CodedVTR':'codedvtr.svg','db-SP':'db-sp.svg','DyPIM':'dypim.svg','DSA':'dsa.svg'}
+const iconFile={'UltraFast-Embodied':'ultrafast-embodied.svg','Ultrafast-Bench':'ultrafast-bench.png','NaiveRT':'naivert.png','StreamingVLA':'streamingvla.svg','PAROAttention':'paro.png','PARO':'paro.png','ViDiT-Q':'vidit-q.png','MixDQ':'mixdq.png','FlashEval':'flasheval.png','Ada3D':'ada3d.svg','CodedVTR':'codedvtr.svg','db-SP':'db-sp.svg','DyPIM':'dypim.svg','DSA':'dsa.svg'}
 const mono={'db-SP':'SP','DyPIM':'PIM','DSA':'DSA'}
 const icon=n=>iconFile[n]?`<span class="wi"><img src="assets/works/${iconFile[n]}" width="36" height="36" alt="" loading="lazy"></span>`:`<span class="wi mono" aria-hidden="true">${mono[n]||n.slice(0,2)}</span>`
 const W=Object.fromEntries(works.map(w=>[w[0],w]))
 const venueTag=([,year,venue])=>{const [v,vz=v]=venue.split('|'),conf=v===vz;return `<span class="venue${conf?' conf':''}">${bi(v,vz)}${conf?' '+year:' · '+year}</span>`}
 const primary=n=>Object.values(W[n][6])[0]
 const clusterHtml=clusters.map(([id,title,yrs,desc,key,other])=>{
- const keys=key.map(n=>{const w=W[n],f=(facts[n]||[]).map(t=>`<span>${bp(t).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>')}</span>`).join('')
+ const keys=key.map(n=>{const w=W[n],f=(facts[n]||[]).map(t=>`<span>${fmtFact(t)}</span>`).join('')
   return `<li><h4>${icon(n)}<a href="${primary(n)}">${n}</a>${venueTag(w)}</h4>${f?`<p class="facts-line">${f}</p>`:''}</li>`}).join('')
  const also=other.map(n=>`<span class="it">${icon(n)}<a href="${primary(n)}">${n}</a> <span class="v">${W[n][2].split('|')[0]} ’${W[n][1].slice(2)}</span></span>`).join(' <i>·</i> ')
  return `<article class="cluster" id="c-${id}"><div class="frame reg">${readFileSync('illus/out/'+id+'.svg','utf8')}</div><div class="ctext"><h3>${bp(title.replace('&','&amp;'))}<span class="yrs">${yrs}</span></h3>

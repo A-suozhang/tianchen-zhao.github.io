@@ -129,9 +129,16 @@ h2{font:500 28px/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink)}
 h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font:600 20px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .venue{font:500 13px/1 var(--sans);color:var(--muted)}
 .venue.conf{color:var(--accent);font-weight:600}
-.facts-line{margin-top:6px;font:500 13.5px/1.5 var(--sans);color:var(--ink)}
+.facts-line{margin-top:6px;font:400 13.5px/1.62 var(--sans);color:var(--text)}
 .facts-line>span+span::before{content:'·';margin:0 9px;color:var(--faint)}
 .facts-line::before{content:'';display:inline-block;width:5px;height:5px;margin:0 9px 0 0;border-radius:50%;background:var(--accent);vertical-align:2px}
+.hi{font-weight:600;color:var(--accent)}
+.stat{font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);padding:.02em .3em;border-radius:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+:root[data-theme=dark] .stat{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.facts-line strong{font-weight:600;color:var(--ink)}
+.facts-line strong.hi{color:var(--accent)}
+.rows strong{font-weight:600;color:var(--ink)}
+.rows strong.hi{color:var(--accent)}
 .desc{margin-top:4px;font-size:17px;line-height:1.58;text-wrap:pretty}
 :root[data-lang=zh] .desc{font-size:16px;line-height:1.8}
 .cite{margin-top:4px}
@@ -332,18 +339,30 @@ dialog button:hover{background:#ffffff14;color:#fff}
 @media (min-width:721px){.cluster{grid-template-columns:240px minmax(0,1fr);gap:0 28px}}
 @media (max-width:720px){.frame{max-width:360px;margin:0 0 14px}}
 
-/* intro as one paragraph */
-.bio{margin-top:24px;max-width:36em;font-size:17.5px;line-height:1.7;color:var(--text);text-wrap:pretty}
+/* intro bio: two clean paragraphs + subtle job strip */
+.bio{margin-top:18px;max-width:none;font-size:16.5px;line-height:1.66;color:var(--text);text-wrap:pretty}
+:root[data-lang=zh] .bio{font-size:16.5px;line-height:1.82}
+.bio+.bio{margin-top:11px}
 .bio a{color:var(--ink);text-decoration-color:color-mix(in srgb,currentColor 25%,transparent)}
-.bio strong{color:var(--ink)}
+.bio strong{color:var(--ink);font-weight:600}
+.bio strong.hi,.bio a.hi-link{color:var(--accent);font-weight:600;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 .bio .job{color:var(--accent);font-weight:600}
-.intro-text .links{margin-top:20px}
+.org-ref{white-space:nowrap;display:inline}
+.job-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding:7px 12px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 4.5%,transparent);border-radius:0 3px 3px 0;font:400 13.5px/1.5 var(--sans);color:var(--text)}
+:root[data-theme=dark] .job-bar{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.job-bar strong{color:var(--ink);font-weight:600}
+.job-bar .jtag{font:600 11.5px/1 var(--mono);letter-spacing:.03em;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent);padding:3px 6px;border-radius:3px;white-space:nowrap}
+:root[data-theme=dark] .job-bar .jtag{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.intro-text .links{margin-top:18px}
 
-/* talks: "@ org" with logo */
+/* org logos across bio, facts, and rows */
 .rows i.at{font:400 .9em var(--mono);color:var(--faint);margin:0 7px 0 9px;font-style:normal}
-.rows .org{display:inline-block;width:16px;height:16px;object-fit:contain;vertical-align:-2px;margin:0 5px 0 5px;border-radius:3px}
-.rows svg.org{color:var(--ink)}
-:root[data-theme=dark] .rows img.org{background:#fff;padding:1px}
+.bio .org,.facts-line .org,.rows .org{display:inline-block;width:15px;height:15px;object-fit:contain;vertical-align:-2.5px;margin:0 4px 0 1px;border-radius:3px}
+.bio .org-wide,.facts-line .org-wide,.rows .org-wide{display:inline-block;height:13px;width:auto;object-fit:contain;vertical-align:-1.5px;margin:0 4px 0 2px;border-radius:2px}
+.rows .org{width:16px;height:16px;vertical-align:-2px;margin:0 5px 0 5px}
+.bio svg.org,.facts-line svg.org,.rows svg.org{color:var(--ink)}
+:root[data-theme=dark] .bio img.org,:root[data-theme=dark] .facts-line img.org,:root[data-theme=dark] .rows img.org,:root[data-theme=dark] .bio img.org-wide{background:#fff;padding:1px}
+:root[data-theme=dark] img.org-eth{background:transparent!important;padding:0!important}
 
 /* link row icons */
 .links a{display:inline-flex;align-items:center;gap:6px}
